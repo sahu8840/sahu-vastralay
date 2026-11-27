@@ -19,7 +19,14 @@
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://lbkwzgztnmplziavxouy.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_5bpg5l7iyAvl_yYHEBb_PQ_qtmi_xdw"
+      }
     }
   },
   "submit": {
