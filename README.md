@@ -1,6 +1,61 @@
 # Sahu Vastralay
 
-A frontend-only React Native (Expo) clothing catalog for Android and iOS. Catalog items and sessions are stored locally on the device with AsyncStorage.
+A React Native (Expo) clothing catalog for Android and iOS. Once Supabase is configured, catalog items and photos are shared in the cloud. AsyncStorage is used for language, named/customer sessions, and a local fallback before Supabase is configured.
+
+## Shared cloud catalog setup (free/minimal)
+
+### 1. Create a Supabase project
+
+1. Create a project at <https://supabase.com>.
+2. Open **Project Settings → API**.
+3. Copy:
+   - Project URL
+   - `anon` public key
+
+Create a `.env` file in the project root:
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```
+
+Do not place the Supabase `service_role` key in this app.
+
+### 2. Create the database and public photo bucket
+
+Open **SQL Editor** in Supabase, paste `supabase_setup.sql`, and run it.
+
+The setup script creates:
+
+- `clothing_items` table
+- `clothing-photos` public storage bucket
+- Public read/write catalog policies
+- Public photo upload/read/delete policies
+
+This intentionally has no user authentication: all app users can view the catalog, and the app's existing secret admin flow can manage it. No Supabase login is required.
+
+> Public write policies allow anyone with the app/configuration to modify data. This is intentionally minimal, but should become admin-only RLS authentication before a public commercial launch.
+
+### 3. Install and start
+
+```powershell
+cd C:\Projects\sahu-vastralay
+npm install
+npm run typecheck
+npm start -- --clear
+```
+
+Start an Android emulator and press `a`, or scan the QR code with Expo Go.
+
+### 4. Add or edit products
+
+Enter the existing admin secret name:
+
+```text
+SAHU_VASTRALAY_ADMIN
+```
+
+Then use **Add new item**. Selected photos are uploaded to `clothing-photos/items/` and catalog details are inserted into `clothing_items`. Add, edit, delete, and reset operations update the shared catalog live on all open customer apps.
 
 ## Run with Android Studio
 

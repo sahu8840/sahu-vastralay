@@ -87,6 +87,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    return catalogRepository.subscribeCatalog?.((items) => {
+      setCatalog(items);
+    });
+  }, []);
+
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);
     void AsyncStorage.setItem(STORAGE_KEYS.LANGUAGE, next);
