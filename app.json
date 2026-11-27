@@ -12,7 +12,10 @@
     },
     "android": {
       "package": "com.sahuvastralay.app",
-      "backgroundColor": "#FAF7F2"
+      "backgroundColor": "#FAF7F2",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro"
@@ -26,6 +29,11 @@
         }
       ],
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d4cddd23-7f35-4ea4-846a-d74bffbf31e6"
+      }
+    }
   }
 }
