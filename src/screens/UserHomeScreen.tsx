@@ -4,6 +4,8 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { ClothingCard } from "../components/ClothingCard";
 import { ItemDetailModal } from "../components/ItemDetailModal";
 import { ShopInfoCard } from "../components/ShopInfoCard";
+import { StorePhotoCarousel } from "../components/StorePhotoCarousel";
+import { STORE_PHOTOS } from "../config/storePhotos";
 import { useApp } from "../context/AppContext";
 import { colors } from "../theme/colors";
 import { CATEGORY_IDS, TAG_IDS, type CategoryId, type ClothingItem, type TagId } from "../types/models";
@@ -58,6 +60,7 @@ export function UserHomeScreen() {
           <View style={styles.headerBlock}>
             <Text style={styles.greeting}>{greeting}</Text>
             <ShopInfoCard />
+            <StorePhotoCarousel photos={STORE_PHOTOS} />
             <Text style={styles.section}>{t("latestClothes")}</Text>
             <Text style={styles.filterLabel}>{t("category")}</Text>
             <View style={styles.chips}>

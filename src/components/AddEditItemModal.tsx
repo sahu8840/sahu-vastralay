@@ -121,14 +121,23 @@ export function AddEditItemModal({ visible, item, onClose }: AddEditItemModalPro
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView
+        style={styles.screen}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 8 : 0}
+      >
         <View style={styles.topBar}>
           <Text style={styles.title}>{item ? t("editItem") : t("addItem")}</Text>
           <Pressable accessibilityRole="button" onPress={onClose} hitSlop={8} testID="editor-close">
             <Text style={styles.close}>{t("close")}</Text>
           </Pressable>
         </View>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          automaticallyAdjustKeyboardInsets={Platform.OS === "ios"}
+        >
           <Text style={styles.label}>{t("photo")}</Text>
           <View style={styles.photoWrap}>
             {photoUri ? (

@@ -47,9 +47,11 @@ const styles = StyleSheet.create({
   bar: {
     backgroundColor: colors.primary,
     paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 12,
-    gap: 10,
+    paddingTop: 10,
+    paddingBottom: 14,
+    gap: 8,
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
   },
   title: {
     color: colors.textOnPrimary,

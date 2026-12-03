@@ -3,7 +3,7 @@ import { Linking } from "react-native";
 export const SHOP_NAME = "Sahu Vastralay";
 export const SHOP_PHONE = "+919648132984";
 export const SHOP_WHATSAPP = "919648132984";
-export const SHOP_MAPS_URL = "https://share.google/AUzb7xGJoHRyHtoAG";
+export const SHOP_MAPS_URL = "https://maps.app.goo.gl/ykWZSPqPp1wE8ZEz6";
 export const ADMIN_SECRET_USERNAME = "SAHU_VASTRALAY_ADMIN";
 
 export const STORAGE_KEYS = {
